@@ -1,0 +1,97 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220"><title>حركة — مصمم الأنيميشن والـ easing</title><style>@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{--bg:#0b0d12;--panel:#141821;--panel2:#1b2130;--line:#262d3d;--tx:#eef1f7;--mu:#8a93a8;--ac:#7c5cff;--ac2:#22d3ee;--r:16px;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;direction:ltr;unicode-bidi:plaintext}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 80px}
+header.top{display:flex;align-items:center;gap:12px;padding:6px 0 18px}
+header.top .logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 8px 24px -8px var(--ac)}
+header.top h1{font-size:22px;font-weight:900;letter-spacing:-.3px;line-height:1.2}
+header.top p{font-size:12.5px;color:var(--mu)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.grid{display:grid;gap:14px}
+.btn{border:1px solid var(--line);background:var(--panel2);padding:9px 14px;border-radius:12px;cursor:pointer;font-weight:600;font-size:14px;transition:.15s;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:hover{border-color:var(--ac);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:#fff;box-shadow:0 8px 22px -10px var(--ac)}
+.btn.sm{padding:6px 10px;font-size:12.5px;border-radius:10px}
+label.f{display:block;font-size:12.5px;color:var(--mu);margin:10px 0 4px;font-weight:600}
+input[type=text],input[type=number],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 12px;outline:0;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+input[type=range]{direction:ltr;width:100%;accent-color:var(--ac);height:28px}
+input[type=color]{width:100%;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:3px;cursor:pointer}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;overflow-x:auto}
+.seg button{flex:1;border:0;background:0;padding:7px 10px;border-radius:9px;cursor:pointer;font-weight:600;font-size:13px;color:var(--mu);white-space:nowrap}
+.seg button.on{background:var(--panel2);color:var(--tx);box-shadow:0 1px 0 var(--line)}
+pre.code{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12.5px;overflow:auto;white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;max-height:220px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:#fff;color:#111;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 10px 30px #0008}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.two{grid-template-columns:1fr}
+@media(min-width:860px){.two{grid-template-columns:380px 1fr}.wrap{padding-top:34px}}
+::-webkit-scrollbar{height:8px;width:8px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
+.chip{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--panel2);color:var(--mu);border:1px solid var(--line)}
+footer{margin-top:30px;text-align:center;color:var(--mu);font-size:12px}
+.two>*{min-width:0}
+
+:root{--bg:#0b1220;--panel:#121b30;--panel2:#1a2642;--line:#25355c;--ac:#38bdf8;--ac2:#818cf8}
+#crv{width:100%;max-width:340px;aspect-ratio:1;background:var(--bg);border-radius:18px;border:1px solid var(--line);touch-action:none;display:block;margin:0 auto}
+.track{height:70px;border-radius:16px;background:var(--bg);border:1px solid var(--line);position:relative;margin:10px 0;overflow:hidden}
+.ball{position:absolute;top:13px;right:14px;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 8px 20px -6px var(--ac)}
+.presets{display:flex;gap:6px;flex-wrap:wrap}.presets button{font-size:12px}
+.sl{display:grid;grid-template-columns:72px 1fr 52px;align-items:center;gap:6px;font-size:12.5px;color:var(--mu)}.sl b{color:var(--tx);font-family:'JetBrains Mono',monospace;font-size:12px}
+.fx{display:grid;place-items:center;height:110px;background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fx div{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2))}
+</style></head><body><div class="wrap">
+<header class="top"><div class="logo">🎬</div><div><h1>حركة</h1><p>ارسم منحنى cubic-bezier وجرّب أنيميشن CSS جاهز</p></div></header>
+<div class="grid two"><div class="card"><canvas id="crv" width="680" height="680"></canvas>
+<div class="row" style="justify-content:center;margin-top:10px"><input type="text" id="bz" class="mono" style="max-width:260px;text-align:center" readonly></div>
+<div class="presets" style="margin-top:10px" id="pr"></div></div>
+<div class="card"><div class="track"><div class="ball" id="ball"></div></div>
+<div class="sl"><span>المدة</span><input type="range" id="dur" min="200" max="3000" step="50" value="1000"><b id="dv">1000ms</b></div>
+<button class="btn pri" id="play" style="margin-top:8px">▶ شغّل</button>
+<label class="f">أنيميشن جاهز</label><div class="seg" id="an"></div><div class="fx" id="fx"><div id="fxo"></div></div>
+<b style="display:block;margin-top:14px">الكود</b><pre class="code" id="out" style="margin-top:6px"></pre><button class="btn sm" id="cp" style="margin-top:8px">📋 نسخ</button></div></div>
+</div><div id="toast"></div>
+<script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let _tt;function toast(m){let t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('on'),1600)}
+async function copy(txt,msg='اتنسخ ✓'){try{await navigator.clipboard.writeText(txt)}catch(e){let a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast(msg)}
+function dl(name,blobOrUrl){let a=document.createElement('a');a.href=typeof blobOrUrl==='string'?blobOrUrl:URL.createObjectURL(blobOrUrl);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function hex2rgb(h){h=h.replace('#','');if(h.length==3)h=[...h].map(c=>c+c).join('');let n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]}
+function rgb2hex(r,g,b){return'#'+[r,g,b].map(v=>Math.round(clamp(v,0,255)).toString(16).padStart(2,'0')).join('')}
+function hsl2rgb(h,s,l){h=((h%360)+360)%360;s/=100;l/=100;let k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return[f(0)*255,f(8)*255,f(4)*255]}
+function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;let mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0,s=0,l=(mx+mn)/2,d=mx-mn;if(d){s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx==r?(g-b)/d+(g<b?6:0):mx==g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s*100,l*100]}
+function lum(h){let c=hex2rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function contrast(a,b){let x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function onColor(h){return contrast(h,'#000000')>contrast(h,'#ffffff')?'#000':'#fff'}
+
+const c=$('#crv'),x=c.getContext('2d');let P=[.25,.1,.25,1];
+const PR={ease:[.25,.1,.25,1],'ease-in':[.42,0,1,1],'ease-out':[0,0,.58,1],'in-out':[.42,0,.58,1],'ارتداد':[.34,1.56,.64,1],'ارتداد داخل':[.36,0,.66,-.56],'حاد':[.7,0,.84,0],'ناعم':[.22,1,.36,1]};
+const AN={نبض:'@keyframes anim{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}',هز:'@keyframes anim{0%,100%{transform:translateX(0)}20%{transform:translateX(-14px)}40%{transform:translateX(14px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}',دوران:'@keyframes anim{to{transform:rotate(360deg)}}',طفو:'@keyframes anim{0%,100%{transform:translateY(8px)}50%{transform:translateY(-14px)}}',ظهور:'@keyframes anim{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}'};
+let A='نبض';const W=680,pad=70,S=W-pad*2;
+const px=(v)=>pad+v*S,py=(v)=>W-pad-v*S;
+function draw(){x.clearRect(0,0,W,W);x.strokeStyle='#25355c';x.lineWidth=2;x.strokeRect(pad,pad,S,S);x.setLineDash([6,8]);x.beginPath();x.moveTo(px(0),py(0));x.lineTo(px(1),py(1));x.stroke();x.setLineDash([]);
+ x.lineWidth=3;x.strokeStyle='#38bdf8aa';[[0,0,P[0],P[1]],[1,1,P[2],P[3]]].forEach(l=>{x.beginPath();x.moveTo(px(l[0]),py(l[1]));x.lineTo(px(l[2]),py(l[3]));x.stroke()});
+ let g=x.createLinearGradient(0,W,W,0);g.addColorStop(0,'#38bdf8');g.addColorStop(1,'#818cf8');x.strokeStyle=g;x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(px(0),py(0));x.bezierCurveTo(px(P[0]),py(P[1]),px(P[2]),py(P[3]),px(1),py(1));x.stroke();
+ [[P[0],P[1]],[P[2],P[3]]].forEach(p=>{x.fillStyle='#fff';x.beginPath();x.arc(px(p[0]),py(p[1]),19,0,7);x.fill();x.fillStyle='#38bdf8';x.beginPath();x.arc(px(p[0]),py(p[1]),11,0,7);x.fill()});
+ x.fillStyle='#0b1220';[[0,0],[1,1]].forEach(p=>{x.beginPath();x.arc(px(p[0]),py(p[1]),9,0,7);x.fill();x.strokeStyle='#8ea0c8';x.lineWidth=3;x.stroke()});
+ out()}
+function bz(){return`cubic-bezier(${P.map(v=>+v.toFixed(2)).join(', ')})`}
+function out(){$('#bz').value=bz();$('#out').textContent=`transition: transform ${$('#dur').value}ms ${bz()};\n\n/* ${A} */\n${AN[A]}\n.el{animation: anim ${$('#dur').value}ms ${bz()} infinite}`;$('#dv').textContent=$('#dur').value+'ms'}
+let dr=-1;function gp(e){let r=c.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*W]}
+c.addEventListener('pointerdown',e=>{let[mx,my]=gp(e),d=[0,1].map(i=>Math.hypot(mx-px(P[i*2]),my-py(P[i*2+1])));dr=d[0]<d[1]?0:1;if(Math.min(...d)>70)dr=-1;else c.setPointerCapture(e.pointerId)});
+c.addEventListener('pointermove',e=>{if(dr<0)return;let[mx,my]=gp(e);P[dr*2]=Math.round(clamp((mx-pad)/S,0,1)*100)/100;P[dr*2+1]=Math.round(clamp((W-pad-my)/S,-.6,1.6)*100)/100;draw()});
+addEventListener('pointerup',()=>{if(dr>=0){dr=-1;play()}});
+function play(){let b=$('#ball'),w=$('.track').clientWidth-42-28,d=+$('#dur').value;b.style.transition='none';b.style.transform='translateX(0)';b.offsetWidth;b.style.transition=`transform ${d}ms ${bz()}`;b.style.transform=`translateX(${-w}px)`;setTimeout(()=>{b.style.transition='none';b.style.transform='translateX(0)'},d+400);
+ let f=$('#fxo');f.style.animation='none';f.offsetWidth;f.style.animation=`anim ${d}ms ${bz()} 2`}
+function setAn(){let s=document.getElementById('ast')||Object.assign(document.createElement('style'),{id:'ast'});s.textContent=AN[A];document.head.appendChild(s);out()}
+$('#pr').innerHTML=Object.keys(PR).map(k=>`<button class="btn sm" data-k="${k}">${k}</button>`).join('');
+$('#pr').onclick=e=>{let b=e.target.closest('button');if(!b)return;P=[...PR[b.dataset.k]];draw();play()};
+$('#an').innerHTML=Object.keys(AN).map(k=>`<button data-k="${k}" class="${k==A?'on':''}">${k}</button>`).join('');
+$('#an').onclick=e=>{let b=e.target.closest('button');if(!b)return;A=b.dataset.k;$$('#an button').forEach(z=>z.classList.toggle('on',z==b));setAn();play()};
+$('#dur').oninput=out;$('#dur').onchange=play;$('#play').onclick=play;$('#cp').onclick=()=>copy($('#out').textContent);
+setAn();draw();setTimeout(play,400);
+</script></body></html>
